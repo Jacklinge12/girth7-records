@@ -1,0 +1,50 @@
+"""Verify the graphs in graphs_girth7.txt: each line "n m graph6".
+Checks: graph6 decodes to n vertices and exactly m edges, and the graph has girth >= 7,
+i.e. no cycle of length < 7. Method: for every edge uv, a breadth-first search from u in G - uv
+must not reach v within 7 - 2 steps (a shorter u-v path plus the edge uv would be a short cycle).
+Standard library only. Prints old (K. Marshall 2011 table) vs new for each n.
+"""
+import sys
+OLD = {90: 184, 91: 186, 92: 188, 93: 190, 94: 193, 95: 196, 96: 198, 97: 201, 98: 204, 99: 206, 100: 209, 101: 212, 102: 214, 103: 217, 104: 220, 105: 223, 106: 225, 107: 228, 108: 231, 109: 234, 110: 237, 111: 240, 112: 243, 113: 246, 114: 249, 115: 252, 116: 255, 117: 258, 118: 261, 119: 265, 120: 268, 121: 271, 122: 274, 123: 278, 124: 281, 125: 284, 126: 287, 127: 291, 128: 294, 129: 297, 130: 301, 131: 305, 132: 308, 133: 311, 134: 314, 135: 317, 136: 320, 137: 323, 138: 327, 139: 330, 140: 333, 141: 337, 142: 340, 143: 344, 144: 348, 145: 352, 146: 355, 147: 359, 148: 363, 149: 367, 150: 371, 151: 375, 152: 380, 153: 382, 154: 384, 155: 387, 156: 391, 157: 395, 158: 399, 159: 403, 161: 409, 166: 419, 167: 421, 168: 423, 169: 425, 179: 445, 180: 447, 181: 449, 182: 451, 183: 453, 184: 455, 185: 458, 186: 460, 187: 462, 188: 464, 189: 467, 190: 469, 191: 471, 192: 473, 193: 475, 194: 478, 195: 482, 196: 485, 197: 489, 198: 492, 199: 496, 200: 499}
+
+def g6decode(s):
+    d = [ord(c) - 63 for c in s.strip()]
+    if d[0] < 63: n, p = d[0], 1
+    else: n, p = (d[1] << 12) | (d[2] << 6) | d[3], 4
+    bits = [(x >> k) & 1 for x in d[p:] for k in range(5, -1, -1)]
+    E = []; i = 0
+    for j in range(1, n):
+        for a in range(j):
+            if bits[i]: E.append((a, j))
+            i += 1
+    return n, E
+
+def short_cycle_through_edge(adj, u, v, limit):
+    # is there a u-v path of length <= limit avoiding edge uv?
+    dist = {u: 0}; frontier = [u]
+    for d in range(1, limit + 1):
+        nxt = []
+        for x in frontier:
+            for y in adj[x]:
+                if (x == u and y == v) or (x == v and y == u): continue
+                if y not in dist:
+                    if y == v: return True
+                    dist[y] = d; nxt.append(y)
+        frontier = nxt
+    return False
+
+G = 7
+ok = True
+for line in open('graphs_girth7.txt'):
+    if line.startswith('#') or not line.strip(): continue
+    n, m, s = line.split(); n = int(n); m = int(m)
+    nn, E = g6decode(s)
+    assert nn == n, (n, nn)
+    assert len(E) == m, (n, m, len(E))
+    adj = [set() for _ in range(n)]
+    for a, b in E: adj[a].add(b); adj[b].add(a)
+    bad = any(short_cycle_through_edge(adj, a, b, G - 2) for a, b in E)
+    status = 'OK' if not bad else 'FAIL'
+    ok &= not bad
+    print(f'n={n}: {m} edges, girth>={G}: {status}   (previous best known {OLD[n]}, +{m - OLD[n]})')
+print('ALL OK' if ok else 'SOME FAILED')

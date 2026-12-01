@@ -1,52 +1,246 @@
-# New lower bounds for ex(n; {C3, C4, C5, C6}) (graphs of girth ≥ 7), 90 ≤ n ≤ 200
+# girth7-records update: ex(n; {C3,…,C6}) lower bounds for 57 ≤ n ≤ 293
 
-**Problem.** ex(n; {C3,…,C6}) is the largest number of edges in a graph on n vertices with no cycle of length 3, 4, 5 or 6, i.e. of girth at least 7 (Turán-type extremal number; Lazebnik–Wang, Garnick et al., Abajo–Balbuena–Diánez, Marshall). Exact values are known only for small n (Afzaly–McKay give exact values up to n = 52 and lower bounds to n = 56 at <https://users.cecs.anu.edu.au/~bdm/data/extremal.html>). For larger n only lower bounds from explicit graphs are known.
+This updates the published set [girth7-records](https://github.com/Jacklinge12/girth7-records), which covers 97 orders between 90 and 200. It adds:
+- new orders n = 57–63, 86–89, 162–165, 170–178 and 201–293;
+- better graphs for n = 161, 166–169 and 179–200.
 
-**Previous best known values.** The most recent compilation we found is the table of K. Marshall, *Extremal networks and connectivity*, PhD thesis, University of Newcastle (Australia), 2011, Appendix B, Table B.3 ("Summary of known values of ex(n;6)", n ≤ 200), which combines the earlier constructions of Garnick–Kwong–Lazebnik, Abajo–Balbuena–Diánez (2010, all n ≤ 300) and Marshall's own GAP-algorithm results. Thesis: <https://openresearch.newcastle.edu.au/articles/thesis/Extremal_networks_and_connectivity/29001785>. We found no later improvement (searches December 2026).
+That is 144 entries in all, marked in bold below. The file contains the best graph we have for all 214 orders.
 
-**New bounds.** For each order n listed below we give an explicit graph of girth exactly 7 with more edges than the previous lower bound (n = 160, 162–165 and 170–178 are not improved):
+**Problem.** ex(n; {C3,…,C6}) is the largest number of edges in a graph on n vertices with girth at least 7. Exact values and lower bounds are known up to n = 56 (Afzaly–McKay, <https://users.cecs.anu.edu.au/~bdm/data/extremal.html>).
 
-| n | old | new | | n | old | new | | n | old | new |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 90 | 184 | **187** | | 123 | 278 | **283** | | 156 | 391 | **401** |
-| 91 | 186 | **189** | | 124 | 281 | **286** | | 157 | 395 | **402** |
-| 92 | 188 | **191** | | 125 | 284 | **289** | | 158 | 399 | **404** |
-| 93 | 190 | **194** | | 126 | 287 | **293** | | 159 | 403 | **406** |
-| 94 | 193 | **196** | | 127 | 291 | **296** | | 161 | 409 | **410** |
-| 95 | 196 | **199** | | 128 | 294 | **299** | | 166 | 419 | **420** |
-| 96 | 198 | **202** | | 129 | 297 | **303** | | 167 | 421 | **422** |
-| 97 | 201 | **205** | | 130 | 301 | **306** | | 168 | 423 | **424** |
-| 98 | 204 | **208** | | 131 | 305 | **309** | | 169 | 425 | **427** |
-| 99 | 206 | **211** | | 132 | 308 | **313** | | 179 | 445 | **447** |
-| 100 | 209 | **214** | | 133 | 311 | **316** | | 180 | 447 | **450** |
-| 101 | 212 | **217** | | 134 | 314 | **319** | | 181 | 449 | **453** |
-| 102 | 214 | **220** | | 135 | 317 | **323** | | 182 | 451 | **457** |
-| 103 | 217 | **223** | | 136 | 320 | **326** | | 183 | 453 | **461** |
-| 104 | 220 | **226** | | 137 | 323 | **329** | | 184 | 455 | **464** |
-| 105 | 223 | **229** | | 138 | 327 | **333** | | 185 | 458 | **467** |
-| 106 | 225 | **232** | | 139 | 330 | **336** | | 186 | 460 | **471** |
-| 107 | 228 | **235** | | 140 | 333 | **340** | | 187 | 462 | **474** |
-| 108 | 231 | **237** | | 141 | 337 | **344** | | 188 | 464 | **477** |
-| 109 | 234 | **240** | | 142 | 340 | **347** | | 189 | 467 | **481** |
-| 110 | 237 | **243** | | 143 | 344 | **350** | | 190 | 469 | **485** |
-| 111 | 240 | **246** | | 144 | 348 | **354** | | 191 | 471 | **488** |
-| 112 | 243 | **248** | | 145 | 352 | **358** | | 192 | 473 | **492** |
-| 113 | 246 | **252** | | 146 | 355 | **361** | | 193 | 475 | **496** |
-| 114 | 249 | **255** | | 147 | 359 | **365** | | 194 | 478 | **499** |
-| 115 | 252 | **258** | | 148 | 363 | **369** | | 195 | 482 | **502** |
-| 116 | 255 | **261** | | 149 | 367 | **372** | | 196 | 485 | **506** |
-| 117 | 258 | **263** | | 150 | 371 | **376** | | 197 | 489 | **510** |
-| 118 | 261 | **267** | | 151 | 375 | **380** | | 198 | 492 | **513** |
-| 119 | 265 | **270** | | 152 | 380 | **384** | | 199 | 496 | **517** |
-| 120 | 268 | **273** | | 153 | 382 | **388** | | 200 | 499 | **521** |
-| 121 | 271 | **277** | | 154 | 384 | **392** | |  | |  |
-| 122 | 274 | **279** | | 155 | 387 | **396** | |  | |  |
+**Previous literature.**
+- For n ≤ 200: K. Marshall, *Extremal networks and connectivity*, PhD thesis, Univ. Newcastle 2011, Appendix B, Table B.3.
+- For 201 ≤ n ≤ 300: the same thesis, Table 4.6. It reproduces the lower bounds of Abajo, Balbuena and Diánez, *New families of graphs without short cycles and large size*, Discrete Appl. Math. 158 (2010) 1127–1135, which cover all n ≤ 300.
+
+Thesis: <https://openresearch.newcastle.edu.au/articles/thesis/Extremal_networks_and_connectivity/29001785>. We found no later improvements; searches were done in December 2026. Every graph here has girth exactly 7.
+
+Our search does not beat the literature at n = 64–85, 90 (already published at 187), 160 and 294–300.
+
+| n | previous literature | girth7-records (published) | **this update** |
+|---|---|---|---|
+| 57 | 106 | – | **107** |
+| 58 | 108 | – | **110** |
+| 59 | 110 | – | **112** |
+| 60 | 112 | – | **114** |
+| 61 | 115 | – | **117** |
+| 62 | 118 | – | **119** |
+| 63 | 121 | – | **122** |
+| 86 | 176 | – | **177** |
+| 87 | 178 | – | **179** |
+| 88 | 180 | – | **182** |
+| 89 | 182 | – | **185** |
+| 90 | 184 | 187 | 187 |
+| 91 | 186 | 189 | 189 |
+| 92 | 188 | 191 | 191 |
+| 93 | 190 | 194 | 194 |
+| 94 | 193 | 196 | 196 |
+| 95 | 196 | 199 | 199 |
+| 96 | 198 | 202 | 202 |
+| 97 | 201 | 205 | 205 |
+| 98 | 204 | 208 | 208 |
+| 99 | 206 | 211 | 211 |
+| 100 | 209 | 214 | 214 |
+| 101 | 212 | 217 | 217 |
+| 102 | 214 | 220 | 220 |
+| 103 | 217 | 223 | 223 |
+| 104 | 220 | 226 | 226 |
+| 105 | 223 | 229 | 229 |
+| 106 | 225 | 232 | 232 |
+| 107 | 228 | 235 | 235 |
+| 108 | 231 | 237 | 237 |
+| 109 | 234 | 240 | 240 |
+| 110 | 237 | 243 | 243 |
+| 111 | 240 | 246 | 246 |
+| 112 | 243 | 248 | 248 |
+| 113 | 246 | 252 | 252 |
+| 114 | 249 | 255 | 255 |
+| 115 | 252 | 258 | 258 |
+| 116 | 255 | 261 | 261 |
+| 117 | 258 | 263 | 263 |
+| 118 | 261 | 267 | 267 |
+| 119 | 265 | 270 | 270 |
+| 120 | 268 | 273 | 273 |
+| 121 | 271 | 277 | 277 |
+| 122 | 274 | 279 | 279 |
+| 123 | 278 | 283 | 283 |
+| 124 | 281 | 286 | 286 |
+| 125 | 284 | 289 | 289 |
+| 126 | 287 | 293 | 293 |
+| 127 | 291 | 296 | 296 |
+| 128 | 294 | 299 | 299 |
+| 129 | 297 | 303 | 303 |
+| 130 | 301 | 306 | 306 |
+| 131 | 305 | 309 | 309 |
+| 132 | 308 | 313 | 313 |
+| 133 | 311 | 316 | 316 |
+| 134 | 314 | 319 | 319 |
+| 135 | 317 | 323 | 323 |
+| 136 | 320 | 326 | 326 |
+| 137 | 323 | 329 | 329 |
+| 138 | 327 | 333 | 333 |
+| 139 | 330 | 336 | 336 |
+| 140 | 333 | 340 | 340 |
+| 141 | 337 | 344 | 344 |
+| 142 | 340 | 347 | 347 |
+| 143 | 344 | 350 | 350 |
+| 144 | 348 | 354 | 354 |
+| 145 | 352 | 358 | 358 |
+| 146 | 355 | 361 | 361 |
+| 147 | 359 | 365 | 365 |
+| 148 | 363 | 369 | 369 |
+| 149 | 367 | 372 | 372 |
+| 150 | 371 | 376 | 376 |
+| 151 | 375 | 380 | 380 |
+| 152 | 380 | 384 | 384 |
+| 153 | 382 | 388 | 388 |
+| 154 | 384 | 392 | 392 |
+| 155 | 387 | 396 | 396 |
+| 156 | 391 | 401 | 401 |
+| 157 | 395 | 402 | 402 |
+| 158 | 399 | 404 | 404 |
+| 159 | 403 | 406 | 406 |
+| 161 | 409 | 410 | **411** |
+| 162 | 411 | – | **413** |
+| 163 | 413 | – | **416** |
+| 164 | 415 | – | **419** |
+| 165 | 417 | – | **421** |
+| 166 | 419 | 420 | **424** |
+| 167 | 421 | 422 | **426** |
+| 168 | 423 | 424 | **429** |
+| 169 | 425 | 427 | **432** |
+| 170 | 427 | – | **434** |
+| 171 | 429 | – | **437** |
+| 172 | 431 | – | **440** |
+| 173 | 433 | – | **442** |
+| 174 | 435 | – | **446** |
+| 175 | 437 | – | **449** |
+| 176 | 439 | – | **451** |
+| 177 | 441 | – | **454** |
+| 178 | 443 | – | **457** |
+| 179 | 445 | 447 | **460** |
+| 180 | 447 | 450 | **462** |
+| 181 | 449 | 453 | **465** |
+| 182 | 451 | 457 | **468** |
+| 183 | 453 | 461 | **471** |
+| 184 | 455 | 464 | **474** |
+| 185 | 458 | 467 | **476** |
+| 186 | 460 | 471 | **479** |
+| 187 | 462 | 474 | **483** |
+| 188 | 464 | 477 | **486** |
+| 189 | 467 | 481 | **488** |
+| 190 | 469 | 485 | **491** |
+| 191 | 471 | 488 | **495** |
+| 192 | 473 | 492 | **499** |
+| 193 | 475 | 496 | **502** |
+| 194 | 478 | 499 | **505** |
+| 195 | 482 | 502 | **508** |
+| 196 | 485 | 506 | **511** |
+| 197 | 489 | 510 | **514** |
+| 198 | 492 | 513 | **517** |
+| 199 | 496 | 517 | **520** |
+| 200 | 499 | 521 | **523** |
+| 201 | 503 | – | **526** |
+| 202 | 506 | – | **529** |
+| 203 | 510 | – | **532** |
+| 204 | 513 | – | **535** |
+| 205 | 517 | – | **539** |
+| 206 | 520 | – | **542** |
+| 207 | 524 | – | **545** |
+| 208 | 527 | – | **548** |
+| 209 | 531 | – | **551** |
+| 210 | 535 | – | **554** |
+| 211 | 539 | – | **557** |
+| 212 | 543 | – | **561** |
+| 213 | 546 | – | **564** |
+| 214 | 550 | – | **567** |
+| 215 | 554 | – | **571** |
+| 216 | 558 | – | **575** |
+| 217 | 561 | – | **579** |
+| 218 | 565 | – | **583** |
+| 219 | 569 | – | **586** |
+| 220 | 573 | – | **590** |
+| 221 | 577 | – | **593** |
+| 222 | 581 | – | **596** |
+| 223 | 585 | – | **600** |
+| 224 | 588 | – | **604** |
+| 225 | 592 | – | **608** |
+| 226 | 596 | – | **612** |
+| 227 | 600 | – | **616** |
+| 228 | 604 | – | **620** |
+| 229 | 608 | – | **624** |
+| 230 | 612 | – | **626** |
+| 231 | 616 | – | **630** |
+| 232 | 620 | – | **634** |
+| 233 | 624 | – | **638** |
+| 234 | 628 | – | **642** |
+| 235 | 632 | – | **646** |
+| 236 | 636 | – | **650** |
+| 237 | 640 | – | **654** |
+| 238 | 644 | – | **658** |
+| 239 | 648 | – | **662** |
+| 240 | 652 | – | **666** |
+| 241 | 656 | – | **670** |
+| 242 | 660 | – | **674** |
+| 243 | 664 | – | **678** |
+| 244 | 668 | – | **682** |
+| 245 | 672 | – | **686** |
+| 246 | 676 | – | **690** |
+| 247 | 680 | – | **694** |
+| 248 | 684 | – | **698** |
+| 249 | 688 | – | **703** |
+| 250 | 693 | – | **707** |
+| 251 | 697 | – | **711** |
+| 252 | 701 | – | **715** |
+| 253 | 705 | – | **719** |
+| 254 | 709 | – | **723** |
+| 255 | 714 | – | **727** |
+| 256 | 718 | – | **731** |
+| 257 | 722 | – | **735** |
+| 258 | 726 | – | **739** |
+| 259 | 730 | – | **743** |
+| 260 | 734 | – | **746** |
+| 261 | 738 | – | **751** |
+| 262 | 742 | – | **755** |
+| 263 | 746 | – | **759** |
+| 264 | 751 | – | **763** |
+| 265 | 755 | – | **768** |
+| 266 | 759 | – | **772** |
+| 267 | 763 | – | **776** |
+| 268 | 768 | – | **781** |
+| 269 | 772 | – | **785** |
+| 270 | 776 | – | **789** |
+| 271 | 781 | – | **793** |
+| 272 | 785 | – | **798** |
+| 273 | 789 | – | **802** |
+| 274 | 794 | – | **806** |
+| 275 | 798 | – | **809** |
+| 276 | 802 | – | **813** |
+| 277 | 807 | – | **816** |
+| 278 | 811 | – | **818** |
+| 279 | 816 | – | **821** |
+| 280 | 820 | – | **826** |
+| 281 | 825 | – | **829** |
+| 282 | 829 | – | **834** |
+| 283 | 833 | – | **838** |
+| 284 | 838 | – | **843** |
+| 285 | 843 | – | **847** |
+| 286 | 847 | – | **852** |
+| 287 | 851 | – | **856** |
+| 288 | 856 | – | **858** |
+| 289 | 861 | – | **863** |
+| 290 | 865 | – | **867** |
+| 291 | 870 | – | **872** |
+| 292 | 875 | – | **876** |
+| 293 | 879 | – | **880** |
 
 ## Files
-- `graphs_girth7.txt` — one graph per line: `n m graph6`.
-- `verify.py` — standard library only, about a minute. For every graph it checks that the graph6 string decodes to n vertices and exactly m edges, and that for every edge uv there is no u–v path of length ≤ 5 avoiding uv (so no cycle of length ≤ 6). It prints old vs new for each n.
+- `graphs_girth7.txt`: one graph per line, in the format `n m graph6`.
+- `verify.py`: uses the standard library only. For each graph it checks that there are n vertices and exactly m edges. It also checks that for every edge uv there is no other u–v path of length ≤ 5, so there is no cycle of length ≤ 6. It prints the previous literature value for each n.
 
 ## How they were found
-Computer search run by an AI coding agent (Claude). Start: the incidence graph of the generalized quadrangle W(4) (170 vertices, 425 edges, girth 8) for n ≤ 169, and of W(5) (312 vertices, 936 edges, girth 8) for n = 179–200. "Down run": repeatedly delete a minimum-degree vertex, then run a local search that (a) re-inserts a random vertex joined to a maximum set of vertices pairwise at distance ≥ 5 (exact maximum clique), and (b) greedily adds every edge joining two vertices at distance ≥ 6; the best graph per order is kept. Because girth 7 (not 8) is required, the search adds edges that create 7-cycles, so the graphs are not bipartite and are not simply subgraphs of W(4).
+These came from a computer search run by an AI coding agent (Claude), using "down-runs" and "up-runs" with local search:
+- Down-runs start from the incidence graphs of the generalized quadrangles W(4) and W(5), which have girth 8. They repeatedly delete a minimum-degree vertex.
+- Up-runs start from the down-run graphs at n = 155, 161 and 169. They repeatedly add a vertex joined to a largest set of vertices that are pairwise at distance ≥ 5, found by exact maximum clique.
+- At each order the local search re-inserts random vertices the same way, then greedily adds edges joining vertices at distance ≥ 6.
 
-Verified with two independent programs: a breadth-first-search girth computation (all girths = 7) and `verify.py` (edge-by-edge path check); the search program also re-checks girth before writing each graph.
+The graphs were verified by a breadth-first-search girth computation and independently by `verify.py`.
